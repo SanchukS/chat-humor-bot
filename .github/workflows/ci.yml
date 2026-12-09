@@ -18,8 +18,6 @@ jobs:
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync python demo.py
       - run: uv run --no-sync python build_site.py
-        env:
-          DEMO_API_URL: ${{ vars.DEMO_API_URL }}
       - name: Upload demo
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4

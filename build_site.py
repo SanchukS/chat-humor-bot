@@ -1,8 +1,6 @@
 """Build a self-contained viewer of model predictions on dialogue excerpts."""
 
 import json
-import os
-from html import escape
 from pathlib import Path
 
 from demo import fictional_chat
@@ -25,9 +23,7 @@ def render():
     template = (ROOT / "web/index.html").read_text("utf-8")
     return (
         template.replace("{{CSS}}", (ROOT / "web/styles.css").read_text("utf-8"))
-        .replace("{{PARSER}}", (ROOT / "web/parser.js").read_text("utf-8"))
         .replace("{{SCRIPT}}", (ROOT / "web/demo.js").read_text("utf-8"))
-        .replace("{{API}}", escape(os.environ.get("DEMO_API_URL", ""), quote=True))
         .replace("{{DATA}}", data.replace("<", "\\u003c"))
     )
 

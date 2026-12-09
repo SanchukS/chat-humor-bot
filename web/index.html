@@ -1,23 +1,12 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="demo-api" content="{{API}}"><title>Юмор в переписке · Разбор диалога</title>
+<title>Юмор в переписке · Разбор диалога</title>
 <style>{{CSS}}</style></head>
-<body><main><header><h1>Юмор в переписке</h1>
-<p>Выберите реплику в диалоге. Первая модель выделит сообщения, связанные с ней, а вторая оценит, смешная ли получилась ситуация.</p></header>
-<nav aria-label="Источник переписки"><button id="sample" aria-pressed="false">Синтетический диалог</button>
-<button id="custom" aria-pressed="false">Вставить свой диалог</button></nav>
-<section id="editor" hidden><label for="paste">Сообщения из Telegram</label>
-<p class="hint">Скопируйте несколько сообщений вместе с именами и временем и вставьте блок целиком.</p>
-<textarea id="paste" rows="7" placeholder="Аня, [05.12.2026 10:15]&#10;Кто взял весло?"></textarea>
-<button id="parse">Разобрать переписку</button>
-<p id="parse-error" role="status"></p></section>
-<section id="dialog" hidden><label for="anchor">Вокруг какой реплики выделить ситуацию?</label><select id="anchor"></select>
-<div id="server" hidden><label for="endpoint">Адрес сервера моделей</label><input id="endpoint" type="url" placeholder="https://…/predict">
-<p class="hint" id="destination"></p><a id="local-help" href="https://github.com/SanchukS/chat-humor-bot#readme">Инструкция по запуску моделей</a></div>
-<button id="analyze" hidden>Запустить обе модели</button>
-<p id="status" role="status"></p>
+<body><main><header><h1>Юмор в переписке: синтетический пример</h1>
+<p>Все 13 сообщений придуманы для демонстрации. Для каждой реплики заранее рассчитаны результаты двух обученных моделей. Выберите реплику, чтобы посмотреть, какие сообщения E5 связала с ней и как CEDR оценила юмор в этой ситуации.</p></header>
+<section id="dialog"><label for="anchor">Вокруг какой реплики выделить ситуацию?</label><select id="anchor"></select>
 <div id="summary" hidden aria-live="polite"><strong id="verdict"></strong><p id="numbers"></p></div>
 <h2>Сообщения</h2><p class="hint" id="legend"></p><ol id="messages"></ol>
 </section>
 </main><script type="application/json" id="fixture">{{DATA}}</script>
-<script>{{PARSER}}</script><script>{{SCRIPT}}</script></body></html>
+<script>{{SCRIPT}}</script></body></html>
