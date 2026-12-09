@@ -38,3 +38,9 @@ uv run --no-sync pytest -q
 ```
 
 GitHub Actions запускает эти проверки и демо на Ubuntu при push и pull request. Среди тестов есть проверка отсутствия утечки из будущего: для каждого префикса переписки уже принятые решения должны совпадать с решениями при воспроизведении полной истории.
+
+## Автоматическое развёртывание
+
+После успешных проверок push в `main` публикует HTML-версию того же синтетического диалога в GitHub Pages. В pull request workflow также собирает страницу. На GitHub один раз выберите **Settings → Pages → Build and deployment → Source → GitHub Actions**. Адрес опубликованного демо появится у задания `deploy` в Actions.
+
+Для локального просмотра выполните `uv run python build_site.py` и откройте `dist/index.html`.

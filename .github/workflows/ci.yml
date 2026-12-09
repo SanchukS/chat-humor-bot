@@ -17,3 +17,27 @@ jobs:
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync python demo.py
+      - run: uv run --no-sync python build_site.py
+      - name: Upload demo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish demo
+        id: publish
+        uses: actions/deploy-pages@v4
