@@ -7,3 +7,9 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/ci.yml
+
+!/web/
+!/web/*.js
+!/web/*.html
+!/web/*.css
+!/synthetic_predictions.json
