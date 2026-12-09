@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/pyproject.toml
+!/uv.lock
+!/*.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/ci.yml
